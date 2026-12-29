@@ -44,6 +44,14 @@ The processing function expects one video path and an image processor; the train
 
 The gloss notebook clips gradients after an optimizer step and advances its learning-rate schedule at a different cadence from accumulated optimizer updates. Checkpoint selection and failed-batch handling also need explicit policies. These findings have not been repaired merely by reorganizing source files.
 
+### 6. Pixel values used the wrong range (found 2026-12-29)
+
+Both ViViT notebooks divide pixels by 255, which gives values from 0 to 1. The checkpoint's own processor scales them to a different range, from -3 to 1. The frozen encoder therefore received inputs it was not prepared for.
+
+### 7. A pose skeleton was drawn over the frames (found 2026-12-29)
+
+The gloss notebook draws MediaPipe landmarks onto each frame before the encoder sees it. The lines cover parts of the signer. No comparison without the drawing was saved, so its effect is unknown.
+
 ## What has been verified during organization
 
 - Notebook schema validity and Python syntax.

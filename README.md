@@ -46,6 +46,15 @@ The code has been reformatted and reorganized. Dataset and checkpoint paths are 
 
 **The historical model results have not been reproduced.** Known problems include frame sampling, ViViT token layout, evaluation split handling, and failed VideoMAE training batches. They are documented in the [experiment review](docs/experiment_review.md). Formatting and module extraction do not resolve those experimental problems. Cosine similarity is an embedding measure and must not be reported as translation accuracy.
 
+## Repaired baseline
+
+A simple gloss recogniser with these faults fixed is in [src/repaired_baseline](src/repaired_baseline). The [plan](docs/repair_plan.md) was written before any training. **It has no results yet.** The [Kaggle notebook](kaggle/repaired_baseline.ipynb) runs it.
+
+```bash
+python -m pip install torch torchvision transformers av numpy
+PYTHONPATH=src:. python -m unittest discover -s tests -t .
+```
+
 ## Local setup
 
 Use Python 3.11 or newer for the repository tooling:

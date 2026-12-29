@@ -11,9 +11,9 @@
 ## Required before a credible benchmark
 
 - [ ] Establish the dataset conversion and annotation mapping.
-- [ ] Validate disjoint train/dev/test manifests and duplicate-content checks.
-- [ ] Replace end-of-clip-only sampling with an explicit, tested temporal policy.
-- [ ] Correct ViViT tubelet layout and classification-token handling.
+- [x] Validate disjoint train/dev/test manifests and duplicate-content checks (repaired baseline).
+- [x] Replace end-of-clip-only sampling with an explicit, tested temporal policy (repaired baseline).
+- [x] Correct ViViT tubelet layout and classification-token handling (repaired baseline).
 - [ ] Reconcile encoder/decoder dimensions and training/inference projections.
 - [ ] Repair VideoMAE preprocessing signatures and missing validation helpers.
 - [ ] Fail clearly when no batch succeeds; record processed/skipped counts.

@@ -73,3 +73,4 @@ The glosses are scored as written in the annotation files, without the official 
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-29 | Correction to the fault table: the skeleton was drawn only in the gloss notebook. The wrong pixel range is in both ViViT notebooks. | Checked each notebook. No result existed yet. |
