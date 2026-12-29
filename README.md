@@ -1,10 +1,10 @@
 # Sign Language Video Modeling
 
-[![Code and notebook validation](https://github.com/israr-karim/Real-Time-Sign-Language-Recognition-System/actions/workflows/validate.yml/badge.svg)](https://github.com/israr-karim/Real-Time-Sign-Language-Recognition-System/actions/workflows/validate.yml)
+[![Code and notebook validation](https://github.com/israr-karim/sign-language-video-modeling/actions/workflows/validate.yml/badge.svg)](https://github.com/israr-karim/sign-language-video-modeling/actions/workflows/validate.yml)
 
 Undergraduate experiments in continuous sign-language recognition and translation using pretrained video encoders, spatial attention, temporal modelling, and an autoregressive text decoder.
 
-This repository contains reorganized thesis code by **Kazi Israrul Karim**, with readable notebooks, reusable model modules, and a record of the experiments' limitations. The historical GitHub repository name is retained; real-time performance has not been established.
+This repository contains reorganized thesis code by **Kazi Israrul Karim**, with readable notebooks, reusable model modules, and a record of the experiments' limitations. Real-time performance has not been established.
 
 ## Start here
 
