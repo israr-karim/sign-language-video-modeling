@@ -123,15 +123,17 @@ def fit(
     return model, best[1], history
 
 
-def memorise(xs, ys, names, device, limit=0.10):
-    """The model must be able to learn 32 clips by heart. If not, something is broken."""
+def memorise(xs, ys, names, device, limit=0.10, updates=400):
+    """The model must be able to learn 32 clips by heart. If not, something is broken.
+
+    32 clips fill one batch, so one epoch is one update."""
     few = [i for i, x in enumerate(xs) if not too_short(len(x), ys[i])][:32]
     x, y = [xs[i] for i in few], [ys[i] for i in few]
 
     def quiet(*a, **k):
         pass
 
-    _, _, history = fit(x, y, x, y, names, 0, device, 400, quiet, enough=limit)
+    _, _, history = fit(x, y, x, y, names, 0, device, updates, quiet, enough=limit)
     wer = min(h["dev_wer"] for h in history)
     print(f"Memorising 32 training clips: error {wer:.3f}", flush=True)
     if wer >= limit:
