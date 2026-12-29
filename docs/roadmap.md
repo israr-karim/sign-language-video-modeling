@@ -19,7 +19,7 @@
 - [ ] Fail clearly when no batch succeeds; record processed/skipped counts.
 - [ ] Correct gradient clipping, optimizer/scheduler cadence, and checkpoint selection.
 - [ ] Freeze and record a compatible environment, seed, and model revision.
-- [ ] Re-run one simple baseline before expanding model complexity.
+- [x] Re-run one simple baseline before expanding model complexity ([results](repaired_baseline_results.md)).
 - [ ] Publish all task metrics with predictions, references, and run provenance.
 
 ## Later development

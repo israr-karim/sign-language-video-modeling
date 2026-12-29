@@ -48,7 +48,9 @@ The code has been reformatted and reorganized. Dataset and checkpoint paths are 
 
 ## Repaired baseline
 
-A simple gloss recogniser with these faults fixed is in [src/repaired_baseline](src/repaired_baseline). The [plan](docs/repair_plan.md) was written before any training. **It has no results yet.** The [Kaggle notebook](kaggle/repaired_baseline.ipynb) runs it.
+A simple gloss recogniser with these faults fixed is in [src/repaired_baseline](src/repaired_baseline). The [plan](docs/repair_plan.md) was written before any training. The [Kaggle notebook](kaggle/repaired_baseline.ipynb) runs it.
+
+On the 642 held-out test clips, the fixes lowered the word error rate from 0.886 to 0.814 (95% interval for the change: −0.081 to −0.063). The 0.886 comes from a simple model that copies two of the faults, not from the thesis model. Almost all of the gain came with reading the whole clip. The model is still weak and gets about one gloss in five right. See the [full results and limits](docs/repaired_baseline_results.md).
 
 ```bash
 python -m pip install torch torchvision transformers av numpy
@@ -72,6 +74,7 @@ The research notebooks additionally need the packages listed in `requirements-re
 
 - [Architecture and implementation](docs/architecture.md)
 - [Experiment review and recorded results](docs/experiment_review.md)
+- [Results of the repaired baseline](docs/repaired_baseline_results.md)
 - [Setup and reproduction limitations](docs/reproduction.md)
 - [Changes made during organization](docs/organization_log.md)
 - [Prioritized improvement plan](docs/roadmap.md)

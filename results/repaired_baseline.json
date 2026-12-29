@@ -1,0 +1,171 @@
+{
+  "source": "Kaggle run of kaggle/repaired_baseline.ipynb at commit 941245f, finished 30 December 2026 (Dhaka time)",
+  "torch": "2.11.0+cu130",
+  "device": "Tesla T4",
+  "test_clips": 642,
+  "test_glosses": 4264,
+  "memorise_32_clips_error": 0.09859154929577464,
+  "baselines": {
+    "nothing": 1.0,
+    "one_fixed_sentence": {
+      "wer": 0.9432457786116323,
+      "substitutions": 1014,
+      "deletions": 2994,
+      "insertions": 14,
+      "glosses_in_sentence": 2
+    }
+  },
+  "versions": {
+    "original": {
+      "test_wer": 0.885709818636648,
+      "interval": [
+        0.8745239894932617,
+        0.8960283360641307
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "best_epoch": 36,
+          "dev_wer": 0.8799359658484525,
+          "test_wer": 0.8869606003752345,
+          "substitutions": 711,
+          "deletions": 3022,
+          "insertions": 49
+        },
+        {
+          "seed": 1,
+          "best_epoch": 32,
+          "dev_wer": 0.8844717182497331,
+          "test_wer": 0.8860225140712945,
+          "substitutions": 694,
+          "deletions": 3038,
+          "insertions": 46
+        },
+        {
+          "seed": 2,
+          "best_epoch": 32,
+          "dev_wer": 0.887940234791889,
+          "test_wer": 0.8841463414634146,
+          "substitutions": 702,
+          "deletions": 3023,
+          "insertions": 45
+        }
+      ]
+    },
+    "whole_clip": {
+      "test_wer": 0.8125390869293309,
+      "interval": [
+        0.8004364668621385,
+        0.8234997187245319
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "best_epoch": 23,
+          "dev_wer": 0.8241728922091782,
+          "test_wer": 0.8156660412757973,
+          "substitutions": 818,
+          "deletions": 2629,
+          "insertions": 31
+        },
+        {
+          "seed": 1,
+          "best_epoch": 31,
+          "dev_wer": 0.8161686232657417,
+          "test_wer": 0.8098030018761726,
+          "substitutions": 855,
+          "deletions": 2558,
+          "insertions": 40
+        },
+        {
+          "seed": 2,
+          "best_epoch": 29,
+          "dev_wer": 0.8231056563500534,
+          "test_wer": 0.8121482176360225,
+          "substitutions": 835,
+          "deletions": 2588,
+          "insertions": 40
+        }
+      ]
+    },
+    "tokens_fixed": {
+      "test_wer": 0.8075359599749844,
+      "interval": [
+        0.79433928373792,
+        0.8190796534194574
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "best_epoch": 22,
+          "dev_wer": 0.8193703308431163,
+          "test_wer": 0.8081613508442776,
+          "substitutions": 810,
+          "deletions": 2600,
+          "insertions": 36
+        },
+        {
+          "seed": 1,
+          "best_epoch": 29,
+          "dev_wer": 0.8121664887940235,
+          "test_wer": 0.8053470919324578,
+          "substitutions": 872,
+          "deletions": 2526,
+          "insertions": 36
+        },
+        {
+          "seed": 2,
+          "best_epoch": 25,
+          "dev_wer": 0.8172358591248666,
+          "test_wer": 0.8090994371482176,
+          "substitutions": 836,
+          "deletions": 2561,
+          "insertions": 53
+        }
+      ]
+    },
+    "repaired": {
+      "test_wer": 0.8139462163852408,
+      "interval": [
+        0.8017120150535872,
+        0.8254878909386963
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "best_epoch": 30,
+          "dev_wer": 0.8180362860192102,
+          "test_wer": 0.8198874296435272,
+          "substitutions": 819,
+          "deletions": 2637,
+          "insertions": 40
+        },
+        {
+          "seed": 1,
+          "best_epoch": 37,
+          "dev_wer": 0.8196371398078975,
+          "test_wer": 0.8100375234521576,
+          "substitutions": 808,
+          "deletions": 2619,
+          "insertions": 27
+        },
+        {
+          "seed": 2,
+          "best_epoch": 36,
+          "dev_wer": 0.8191035218783351,
+          "test_wer": 0.8119136960600375,
+          "substitutions": 810,
+          "deletions": 2620,
+          "insertions": 32
+        }
+      ]
+    }
+  },
+  "repaired_minus_original": {
+    "difference": -0.07176360225140713,
+    "interval": [
+      -0.08107481845878307,
+      -0.06306306306306306
+    ]
+  }
+}
