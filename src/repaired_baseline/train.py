@@ -123,7 +123,7 @@ def fit(
     return model, best[1], history
 
 
-def memorise(xs, ys, names, device, limit=0.10, updates=400):
+def memorise(xs, ys, names, device, limit=0.10, updates=4000):
     """The model must be able to learn 32 clips by heart. If not, something is broken.
 
     32 clips fill one batch, so one epoch is one update."""

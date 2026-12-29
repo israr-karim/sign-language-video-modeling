@@ -74,3 +74,4 @@ The glosses are scored as written in the annotation files, without the official 
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-29 | Correction to the fault table: the skeleton was drawn only in the gloss notebook. The wrong pixel range is in both ViViT notebooks. | Checked each notebook. No result existed yet. |
+| 2026-12-29 | The memorising check (check 2) may now use up to 4,000 updates, not 400, and also runs before the feature step. Its limit of 0.10 is unchanged. | The first full run stopped at this check with an error of 0.746. The same 32 training clips, model and seed reached 0.099 after 669 updates, so the check had been too short. Made-up data with clear signs also failed at 400 updates (0.702). The full training makes about 8,900 updates and its settings are unchanged. No development or test clip had been scored. |

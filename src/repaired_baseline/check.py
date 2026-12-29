@@ -21,7 +21,7 @@ CLIPS, LIMIT = 32, 0.10
 def main(argv=None, model=None, sizes=SIZES):
     p = argparse.ArgumentParser()
     p.add_argument("--data", required=True)
-    p.add_argument("--updates", type=int, nargs="+", required=True)
+    p.add_argument("--updates", type=int, nargs="+", default=[4000])
     a = p.parse_args(argv)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.float16 if device == "cuda" else torch.float32
@@ -52,6 +52,10 @@ def main(argv=None, model=None, sizes=SIZES):
         )
         for h in history[:: max(1, len(history) // 12)] + history[-1:]:
             print(f"  {h['epoch']}: loss {h['loss']:.2f}, error {h['dev_wer']:.3f}")
+    if min(best.values()) >= LIMIT:
+        raise SystemExit(
+            "the model cannot memorise 32 clips; do not start the full run"
+        )
     return best
 
 
