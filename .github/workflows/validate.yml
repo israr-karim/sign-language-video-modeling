@@ -20,6 +20,17 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -r requirements-dev.txt
       - run: python scripts/validate_repository.py
-      - run: python -m black --check src scripts
-      - run: python -m ruff check src scripts
+      - run: python -m black --check src scripts tests
+      - run: python -m ruff check src scripts tests
       - run: python -m compileall -q src
+
+  baseline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers av numpy
+      - run: PYTHONPATH=src:. python -m unittest discover -s tests -t .
