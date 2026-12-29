@@ -4,7 +4,13 @@ import unittest
 import torch
 
 from repaired_baseline.recogniser import greedy, too_short
-from repaired_baseline.scoring import best_constant, clip_errors, errors, interval, summary
+from repaired_baseline.scoring import (
+    best_constant,
+    clip_errors,
+    errors,
+    interval,
+    summary,
+)
 
 
 def distance(a, b):
@@ -33,7 +39,9 @@ class Errors(unittest.TestCase):
         self.assertEqual(summary([["a", "b"], ["c"]], [[], []])["wer"], 1.0)
 
     def test_rate_is_over_all_words(self):
-        self.assertAlmostEqual(summary([["a"] * 9, ["b"]], [["a"] * 9, ["x"]])["wer"], 0.1)
+        self.assertAlmostEqual(
+            summary([["a"] * 9, ["b"]], [["a"] * 9, ["x"]])["wer"], 0.1
+        )
 
 
 class Rest(unittest.TestCase):

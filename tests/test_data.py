@@ -13,15 +13,24 @@ def make(root, rows, contents=None):
         folder = root / "videos_phoenix" / "videos" / split
         folder.mkdir(parents=True)
         for name, _ in items:
-            (folder / f"{name}.mp4").write_bytes((contents or {}).get(name, name.encode()))
+            (folder / f"{name}.mp4").write_bytes(
+                (contents or {}).get(name, name.encode())
+            )
         notes = [
-            {"name": f"{split}/{n}", "signer": "Signer01", "gloss": g, "text": "x"} for n, g in items
+            {"name": f"{split}/{n}", "signer": "Signer01", "gloss": g, "text": "x"}
+            for n, g in items
         ]
-        with gzip.open(root / f"phoenix14t.pami0.{split}.annotations_only.gzip", "wb") as f:
+        with gzip.open(
+            root / f"phoenix14t.pami0.{split}.annotations_only.gzip", "wb"
+        ) as f:
             pickle.dump(notes, f)
 
 
-GOOD = {"train": [("a", "RAIN NORTH"), ("b", "SUN")], "dev": [("c", "SUN")], "test": [("d", "FOG SUN")]}
+GOOD = {
+    "train": [("a", "RAIN NORTH"), ("b", "SUN")],
+    "dev": [("c", "SUN")],
+    "test": [("d", "FOG SUN")],
+}
 
 
 class Splits(unittest.TestCase):
@@ -60,7 +69,9 @@ class Splits(unittest.TestCase):
 
     def test_annotation_file_cannot_run_code(self):
         make(self.root, GOOD)
-        with gzip.open(self.root / "phoenix14t.pami0.dev.annotations_only.gzip", "wb") as f:
+        with gzip.open(
+            self.root / "phoenix14t.pami0.dev.annotations_only.gzip", "wb"
+        ) as f:
             pickle.dump([Path("x")], f)
         with self.assertRaises(pickle.UnpicklingError):
             load(self.root, sizes=None)

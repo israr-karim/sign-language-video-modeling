@@ -37,7 +37,9 @@ def summary(references, guesses) -> dict:
 
 
 def clip_errors(references, guesses) -> np.ndarray:
-    return np.array([sum(errors(r, g)) for r, g in zip(references, guesses, strict=True)], float)
+    return np.array(
+        [sum(errors(r, g)) for r, g in zip(references, guesses, strict=True)], float
+    )
 
 
 def interval(wrong, words, other=None, samples=2000, seed=0) -> list[float]:
@@ -45,7 +47,10 @@ def interval(wrong, words, other=None, samples=2000, seed=0) -> list[float]:
     wrong, words = np.asarray(wrong, float), np.asarray(words, float)
     diff = wrong if other is None else wrong - np.asarray(other, float)
     pick = np.random.default_rng(seed).integers(0, len(words), (samples, len(words)))
-    return [float(v) for v in np.percentile(diff[pick].sum(1) / words[pick].sum(1), [2.5, 97.5])]
+    return [
+        float(v)
+        for v in np.percentile(diff[pick].sum(1) / words[pick].sum(1), [2.5, 97.5])
+    ]
 
 
 def best_constant(train, dev, tries=300) -> tuple[str, ...]:
@@ -54,4 +59,6 @@ def best_constant(train, dev, tries=300) -> tuple[str, ...]:
     Tries the most common sentences and the most common single glosses."""
     sentences = [s for s, _ in Counter(map(tuple, train)).most_common(tries)]
     singles = [(g,) for g, _ in Counter(g for s in train for g in s).most_common(20)]
-    return min(sentences + singles, key=lambda s: clip_errors(dev, [s] * len(dev)).sum())
+    return min(
+        sentences + singles, key=lambda s: clip_errors(dev, [s] * len(dev)).sum()
+    )

@@ -30,7 +30,9 @@ class PlainUnpickler(pickle.Unpickler):
 def find_one(root: Path, pattern: str) -> Path:
     found = sorted(root.rglob(pattern))
     if len(found) != 1:
-        raise FileNotFoundError(f"expected one {pattern} under {root}, found {len(found)}")
+        raise FileNotFoundError(
+            f"expected one {pattern} under {root}, found {len(found)}"
+        )
     return found[0]
 
 
@@ -40,7 +42,9 @@ def read_split(root: Path, split: str, videos: dict[str, list[Path]]) -> list[Cl
     clips = []
     for row in rows:
         name = row["name"].split("/")[-1]
-        matches = [p for p in videos.get(name, []) if split in p.parts] or videos.get(name, [])
+        matches = [p for p in videos.get(name, []) if split in p.parts] or videos.get(
+            name, []
+        )
         if len(matches) != 1:
             raise FileNotFoundError(f"{split} clip {name}: {len(matches)} videos found")
         glosses = tuple(row["gloss"].split())
@@ -67,7 +71,9 @@ def check_splits(splits: dict[str, list[Clip]], sizes=SIZES) -> dict:
             hashes[file_hash(c.path)].add(split)
     shared = sum(len(s) > 1 for s in hashes.values())
     if shared:
-        raise ValueError(f"{shared} identical video files appear in more than one split")
+        raise ValueError(
+            f"{shared} identical video files appear in more than one split"
+        )
     known = {g for c in splits["train"] for g in c.glosses}
     signers = {c.signer for c in splits["train"]}
     report = {"training_glosses": len(known)}

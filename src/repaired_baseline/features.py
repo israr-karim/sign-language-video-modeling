@@ -46,7 +46,9 @@ def original_tokens(hidden: torch.Tensor) -> torch.Tensor:
 
 def join(parts: torch.Tensor, starts: list[int], length: int) -> torch.Tensor:
     """Place each window at its own time and average where windows overlap."""
-    total = torch.zeros(length, *parts.shape[2:], dtype=torch.float32, device=parts.device)
+    total = torch.zeros(
+        length, *parts.shape[2:], dtype=torch.float32, device=parts.device
+    )
     count = torch.zeros(length, device=parts.device)
     for part, start in zip(parts, starts, strict=True):
         total[start : start + len(part)] += part.float()
@@ -57,7 +59,9 @@ def join(parts: torch.Tensor, starts: list[int], length: int) -> torch.Tensor:
 
 
 @torch.no_grad()
-def clip_features(model, frames: np.ndarray, device, dtype, batch=8) -> dict[str, np.ndarray]:
+def clip_features(
+    model, frames: np.ndarray, device, dtype, batch=8
+) -> dict[str, np.ndarray]:
     """Features for one clip of (frames, 224, 224, 3) uint8 pictures.
 
     fixed:         (frames / 2, 4, d), whole clip, tokens read correctly
@@ -65,11 +69,15 @@ def clip_features(model, frames: np.ndarray, device, dtype, batch=8) -> dict[str
     original_last: (32, d), the last window only, tokens read as in the thesis"""
     length, starts = padded_length(len(frames)), window_starts(len(frames))
     if length > len(frames):
-        frames = np.concatenate([frames, np.repeat(frames[-1:], length - len(frames), 0)])
+        frames = np.concatenate(
+            [frames, np.repeat(frames[-1:], length - len(frames), 0)]
+        )
     clip = torch.from_numpy(frames)
     fixed, original = [], []
     for i in range(0, len(starts), batch):
-        block = torch.stack([clip[s : s + WINDOW] for s in starts[i : i + batch]]).to(device)
+        block = torch.stack([clip[s : s + WINDOW] for s in starts[i : i + batch]]).to(
+            device
+        )
         pixels = scale(block).permute(0, 1, 4, 2, 3).to(dtype)
         hidden = model(pixel_values=pixels).last_hidden_state
         fixed.append(fixed_tokens(hidden))

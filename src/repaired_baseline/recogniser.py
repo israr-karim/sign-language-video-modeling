@@ -10,18 +10,30 @@ class Recogniser(nn.Module):
     def __init__(self, inputs: int, glosses: int, hidden=256, layers=2, dropout=0.3):
         super().__init__()
         self.enter = nn.Sequential(
-            nn.LayerNorm(inputs), nn.Linear(inputs, hidden), nn.ReLU(), nn.Dropout(dropout)
+            nn.LayerNorm(inputs),
+            nn.Linear(inputs, hidden),
+            nn.ReLU(),
+            nn.Dropout(dropout),
         )
         self.lstm = nn.LSTM(
-            hidden, hidden, layers, batch_first=True, bidirectional=True, dropout=dropout
+            hidden,
+            hidden,
+            layers,
+            batch_first=True,
+            bidirectional=True,
+            dropout=dropout,
         )
-        self.leave = nn.Sequential(nn.Dropout(dropout), nn.Linear(2 * hidden, glosses + 1))
+        self.leave = nn.Sequential(
+            nn.Dropout(dropout), nn.Linear(2 * hidden, glosses + 1)
+        )
 
     def forward(self, x, lengths):
         packed = nn.utils.rnn.pack_padded_sequence(
             self.enter(x), lengths.cpu(), batch_first=True, enforce_sorted=False
         )
-        out, _ = nn.utils.rnn.pad_packed_sequence(self.lstm(packed)[0], batch_first=True)
+        out, _ = nn.utils.rnn.pad_packed_sequence(
+            self.lstm(packed)[0], batch_first=True
+        )
         return self.leave(out).log_softmax(-1)
 
 
