@@ -57,9 +57,9 @@ python -m pip install torch torchvision transformers av numpy
 PYTHONPATH=src:. python -m unittest discover -s tests -t .
 ```
 
-## AI use
+## My part
 
-I wrote the ViViT and VideoMAE notebooks for the group thesis. For the 2026 review and the repaired baseline, I used AI assistants to check the code, write much of the new code and tests, run them and draft the documentation. I decided to run the repair and to publish what it showed, and I take responsibility for the content.
+I wrote the ViViT and VideoMAE notebooks for the group thesis. In 2026 I decided to go back through them, run the repair and publish what it showed.
 
 ## Local setup
 
