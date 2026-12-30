@@ -25,15 +25,15 @@ Authors, in the order printed in the thesis:
 
 Institutional deposit identifies a thesis; it does not establish peer-reviewed journal or conference publication. The `CITATION.cff` file describes the software separately from this jointly authored document.
 
-## Relationship to the supplied implementation
+## What this repository covers
 
-The report covers literature, classification experiments, and generation-based pipelines. This repository currently contains three supplied ViViT/VideoMAE notebooks and their extracted model definitions. It does not provide source or checkpoint evidence for every experiment discussed in the thesis.
+The report covers literature, classification experiments, and generation-based pipelines. This repository contains my three ViViT and VideoMAE notebooks from 2025, the model definitions taken from them, and a repaired baseline added in December 2026. It does not provide source or checkpoint evidence for every experiment discussed in the thesis.
 
 The review on **2026-11-05** identified these limits:
 
-- The abstract's statements about superior prediction quality and real-time operation are not established by the supplied notebooks and their saved outputs.
-- Chapter 7 labels cosine results as word-level similarity, while the supplied cosine implementation embeds entire sentences/sequences. Those values are not translation accuracy.
-- The report discusses TimeSformer and a ResNet/CTC classification pipeline. The three supplied notebooks do not verify those implementations or their results.
+- The abstract's statements about superior prediction quality and real-time operation are not established by my notebooks and their saved outputs.
+- Chapter 7 labels cosine results as word-level similarity, while my cosine code embeds entire sentences/sequences. Those values are not translation accuracy.
+- The report discusses TimeSformer and a ResNet/CTC classification pipeline. My three notebooks do not verify those implementations or their results.
 - Reported latency comparisons require recoverable timing code, hardware and input specifications, preprocessing boundaries, and checkpoint lineage.
 - The known sampling, token-layout, split-handling, and failed-batch problems remain documented in the [experiment review](experiment_review.md). Archived thesis tables are historical statements rather than newly validated benchmarks.
 

@@ -2,7 +2,7 @@
 
 Resource inventory checked on **2026-11-05**. Checkpoint license labels below are those reported by the linked model cards; consult their actual terms for a particular use. Downloaded weights and dataset files are not bundled with this repository.
 
-| Resource | Role in the supplied code | Reported checkpoint license |
+| Resource | Role in my code | Reported checkpoint license |
 | --- | --- | --- |
 | [google/vivit-b-16x2-kinetics400](https://huggingface.co/google/vivit-b-16x2-kinetics400) | Pretrained video backbone | MIT |
 | [MCG-NJU/videomae-base](https://huggingface.co/MCG-NJU/videomae-base) | Alternative pretrained video backbone | CC-BY-NC-4.0 |

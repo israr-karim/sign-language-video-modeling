@@ -17,9 +17,9 @@ These checks validate organization and syntax, not model training.
 
 ## Research environment
 
-The original package versions were not recorded in the supplied notebooks. `requirements-research.in` lists observed dependencies; compatibility must be established before producing a lock file. In particular, the model-loading and MediaPipe APIs may depend on historical versions. The research notebooks use CUDA-oriented calls and expect local data.
+The original package versions were not recorded in the notebooks. `requirements-research.in` lists observed dependencies; compatibility must be established before producing a lock file. In particular, the model-loading and MediaPipe APIs may depend on historical versions. The research notebooks use CUDA-oriented calls and expect local data.
 
-The original experiments used customized Excel annotations and converted MP4 video files. The workbook, conversion pipeline, trained checkpoints, and a verified filename-to-annotation manifest were not supplied with these notebooks. Downloading the public dataset alone does not recreate those local artifacts.
+The original experiments used customized Excel annotations and converted MP4 video files. The workbook, conversion pipeline, trained checkpoints, and a verified filename-to-annotation manifest are not in this repository. Downloading the public dataset alone does not recreate those local artifacts.
 
 Start from the [official dataset source and preparation notes](dataset.md). Record the downloaded archive version and checksum before conversion. Dataset access does not establish permission to redistribute its videos or annotations.
 

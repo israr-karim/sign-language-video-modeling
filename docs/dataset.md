@@ -11,7 +11,7 @@ Use the **2014T** release for these experiments. The dataset paper explains that
 
 ## Local preparation expected by this repository
 
-The historical experiments use converted MP4 files and customized Excel workbooks. Those artifacts and their preparation scripts were not supplied with the notebooks. The current path configuration expects `videos/train`, `videos/dev`, and `videos/test` beneath `PHOENIX_DATA_ROOT`, plus an explicit `PHOENIX_ANNOTATIONS_FILE`.
+The historical experiments use converted MP4 files and customized Excel workbooks. Those artifacts and their preparation scripts are not in this repository. The current path configuration expects `videos/train`, `videos/dev`, and `videos/test` beneath `PHOENIX_DATA_ROOT`, plus an explicit `PHOENIX_ANNOTATIONS_FILE`.
 
 To establish a reproducible preparation process, record:
 

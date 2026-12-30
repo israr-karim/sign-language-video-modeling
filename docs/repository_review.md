@@ -10,7 +10,7 @@ Reviewed on **2026-11-05** against the linked publisher guidance, [GitHub citati
 | Dataset identification | Official source, target type, version distinction, preparation gaps | Documented |
 | Attribution | Dataset/backbone bibliography and checkpoint source inventory | Added |
 | Software citation | `CITATION.cff`, without an invented DOI or publication claim | Added |
-| Original-code licensing | No license selected | Owner decision remains |
+| Original-code licensing | No license selected | I have not chosen one yet |
 | Dataset/model redistribution | No bundled data or weights; checkpoint terms listed | Dataset terms still need verification |
 | Associated thesis | Title, all authors, institutional record, rights statement, and implementation-scope review | Indexed with official links |
 | Separate project manuscripts | Review and IEEE-formatted manuscripts are unpublished university-submitted drafts | Files and complete metadata await review |
